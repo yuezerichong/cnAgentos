@@ -8,68 +8,271 @@
     <link rel="stylesheet" href="{{ static_url('dist/fontawesome-free-5.15.4-web/css/all.min.css') }}">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html, body { height: 100%; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-        body { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); display: flex; align-items: center; justify-content: center; min-height: 100vh; position: relative; overflow: hidden; }
-        body::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); z-index: 0; }
-        .register-container { position: relative; z-index: 1; width: 100%; max-width: 420px; padding: 20px; }
-        .register-card { background: rgba(255,255,255,0.95); border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); padding: 40px 35px; backdrop-filter: blur(10px); }
-        .register-header { text-align: center; margin-bottom: 35px; }
-        .register-header .logo-icon { width: 60px; height: 60px; background: linear-gradient(135deg, #1e9fff 0%, #0d7bd4 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 8px 20px rgba(30,159,255,0.3); }
-        .register-header .logo-icon i { font-size: 28px; color: #fff; }
-        .register-header h1 { font-size: 22px; color: #333; font-weight: 600; margin-bottom: 8px; }
-        .register-header p { font-size: 13px; color: #999; }
-        .form-group { margin-bottom: 22px; }
-        .form-group label { display: block; font-size: 14px; color: #555; margin-bottom: 8px; font-weight: 500; }
-        .input-wrapper { position: relative; }
-        .input-wrapper i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: #bbb; font-size: 16px; }
-        .input-wrapper input { width: 100%; padding: 12px 14px 12px 42px; border: 2px solid #e8e8e8; border-radius: 8px; font-size: 14px; transition: all 0.3s; outline: none; background: #fafafa; }
-        .input-wrapper input:focus { border-color: #1e9fff; background: #fff; box-shadow: 0 0 0 3px rgba(30,159,255,0.1); }
-        .register-btn { width: 100%; padding: 12px; background: linear-gradient(135deg, #1e9fff 0%, #0d7bd4 100%); border: none; border-radius: 8px; color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s; }
-        .register-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(30,159,255,0.4); }
-        .error-msg { background: #fff2f0; border: 1px solid #ffccc7; border-radius: 6px; padding: 10px 16px; margin-bottom: 20px; color: #fa541c; font-size: 13px; display: flex; align-items: center; gap: 8px; }
-        .extra-links { text-align: center; margin-top: 20px; font-size: 13px; color: #999; }
-        .extra-links a { color: #1e9fff; text-decoration: none; margin: 0 8px; }
-        .extra-links a:hover { text-decoration: underline; }
+        html, body { height: 100%; font-family: 'Poppins', 'Segoe UI', sans-serif; }
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%); 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            position: relative;
+            overflow: hidden;
+        }
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBackground 20s linear infinite;
+        }
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-50px, -50px); }
+        }
+        .register-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        .register-image {
+            flex: 1;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 50px;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .register-image::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+        }
+        .register-image::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            bottom: -50px;
+            left: -50px;
+        }
+        .register-image .welcome-icon {
+            font-size: 80px;
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 1;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        .register-image h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .register-image p {
+            font-size: 16px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        .register-form {
+            flex: 1;
+            background: #fafafa;
+            padding: 50px 45px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .form-header h1 {
+            font-size: 26px;
+            color: #333;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .form-header p {
+            font-size: 14px;
+            color: #888;
+        }
+        .form-group {
+            margin-bottom: 25px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            color: #555;
+            margin-bottom: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-group i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #667eea;
+            font-size: 18px;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 15px 18px 15px 50px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            outline: none;
+            background: white;
+        }
+        .input-group input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102,126,234,0.15);
+        }
+        .btn-register {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+        .btn-register:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102,126,234,0.4);
+        }
+        .error-box {
+            background: #ffebee;
+            border-left: 4px solid #f44336;
+            padding: 12px 16px;
+            margin-bottom: 25px;
+            color: #c62828;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: 0 8px 8px 0;
+        }
+        .links-section {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid #e0e0e0;
+        }
+        .links-section p {
+            color: #777;
+            font-size: 14px;
+        }
+        .links-section a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+        .links-section a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 768px) {
+            .register-wrapper {
+                flex-direction: column;
+                margin: 20px;
+            }
+            .register-image {
+                padding: 40px 25px;
+            }
+            .register-image .welcome-icon {
+                font-size: 60px;
+            }
+            .register-form {
+                padding: 40px 30px;
+            }
+        }
     </style>
 </head>
 <body>
-    <div class="register-container">
-        <div class="register-card">
-            <div class="register-header">
-                <div class="logo-icon"><i class="fas fa-user-plus"></i></div>
+    <div class="register-wrapper">
+        <div class="register-image">
+            <div class="welcome-icon">
+                <i class="fas fa-rocket"></i>
+            </div>
+            <h2>加入我们！</h2>
+            <p>AI 智能瞭望与智能问数系统</p>
+        </div>
+        <div class="register-form">
+            <div class="form-header">
                 <h1>用户注册</h1>
-                <p>创建您的账号，开启智能问数之旅</p>
+                <p>创建您的账号，开启智能之旅</p>
             </div>
             {% if error %}
-            <div class="error-msg"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+            <div class="error-box">
+                <i class="fas fa-exclamation-triangle"></i>
+                {{ error }}
+            </div>
             {% end %}
             <form method="post" action="/auth/register">
                 {% module xsrf_form_html() %}
                 <div class="form-group">
                     <label>用户名</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-user"></i>
+                    <div class="input-group">
+                        <i class="fas fa-user-circle"></i>
                         <input type="text" name="username" placeholder="请输入用户名（至少2个字符）" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>密码</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-lock"></i>
+                    <div class="input-group">
+                        <i class="fas fa-key"></i>
                         <input type="password" name="password" placeholder="请输入密码（至少6位）" required>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>确认密码</label>
-                    <div class="input-wrapper">
-                        <i class="fas fa-check-circle"></i>
+                    <div class="input-group">
+                        <i class="fas fa-check-double"></i>
                         <input type="password" name="confirm" placeholder="请再次输入密码" required>
                     </div>
                 </div>
-                <button type="submit" class="register-btn"><i class="fas fa-user-plus"></i> 注 册</button>
+                <button type="submit" class="btn-register">
+                    <i class="fas fa-user-plus"></i> 注册
+                </button>
             </form>
-            <div class="extra-links">
-                已有账号？<a href="/auth/login">立即登录</a>
+            <div class="links-section">
+                <p>已有账号？<a href="/auth/login">立即登录</a></p>
             </div>
         </div>
     </div>

@@ -7,116 +7,140 @@
     <link rel="stylesheet" href="{{ static_url('dist/layui-v2.13.6/layui/css/layui.css') }}">
     <link rel="stylesheet" href="{{ static_url('dist/fontawesome-free-5.15.4-web/css/all.min.css') }}">
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
         .layui-layout-admin .layui-header {
-            background: #fff;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+            height: 60px;
         }
         .layui-layout-admin .layui-header .layui-logo {
-            color: #333;
-            font-weight: 600;
-            font-size: 16px;
+            color: #fff;
+            font-weight: 700;
+            font-size: 18px;
             box-shadow: none;
-            background: #fff;
-            border-bottom: 1px solid #f0f0f0;
+            background: transparent;
+            border: none;
         }
         .layui-layout-admin .layui-header .layui-logo .logo-icon {
             display: inline-block;
-            width: 28px;
-            height: 28px;
-            background: linear-gradient(135deg, #1e9fff 0%, #0d7bd4 100%);
-            border-radius: 6px;
+            width: 34px;
+            height: 34px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 10px;
             text-align: center;
-            line-height: 28px;
-            margin-right: 8px;
+            line-height: 34px;
+            margin-right: 10px;
             vertical-align: middle;
         }
         .layui-layout-admin .layui-header .layui-logo .logo-icon i {
             color: #fff;
-            font-size: 14px;
+            font-size: 18px;
         }
         .layui-layout-admin .layui-side {
-            top: 50px;
-            background: #28333E;
+            top: 60px;
+            background: #1a1a2e;
         }
         .layui-layout-admin .layui-side .layui-logo {
-            background: #28333E;
+            background: #1a1a2e;
         }
         .layui-layout-admin .layui-body {
-            top: 50px;
+            top: 60px;
             bottom: 0;
+            background: #f5f7fa;
         }
         .layui-layout-admin .layui-footer {
             background: #fff;
-            border-top: 1px solid #f0f0f0;
+            border-top: 1px solid #e8e8e8;
             padding: 0 20px;
             font-size: 12px;
-            color: #999;
+            color: #888;
         }
         .header-right {
             float: right;
             display: flex;
             align-items: center;
             height: 100%;
-            padding-right: 15px;
+            padding-right: 20px;
         }
         .header-right .user-info {
             display: flex;
             align-items: center;
-            padding: 0 12px;
+            padding: 8px 16px;
             cursor: default;
-            color: #555;
+            color: #fff;
             font-size: 14px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
         }
         .header-right .user-info i {
-            margin-right: 6px;
-            color: #1e9fff;
+            margin-right: 8px;
+            color: #fff;
         }
         .header-right .logout-btn {
-            margin-left: 10px;
-            color: #999;
-            font-size: 16px;
+            margin-left: 15px;
+            color: #fff;
+            font-size: 20px;
             cursor: pointer;
-            padding: 0 8px;
+            padding: 8px 12px;
             height: 100%;
             display: flex;
             align-items: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
         }
         .header-right .logout-btn:hover {
-            color: #ff5722;
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
         }
         .layui-nav-tree .layui-nav-item a {
-            color: rgba(255,255,255,0.7);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 0 20px;
+            transition: all 0.3s;
         }
         .layui-nav-tree .layui-nav-item a:hover {
             color: #fff;
+            background: rgba(102, 126, 234, 0.3) !important;
         }
         .layui-nav-tree .layui-nav-item.layui-this a {
             color: #fff;
-            background: #1e9fff;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
         }
         .layui-nav-tree .layui-nav-item a .layui-icon {
-            margin-right: 6px;
+            margin-right: 10px;
+        }
+        .layui-nav-tree .layui-nav-child a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .layui-nav-tree .layui-nav-child dd.layui-this a, .layui-nav-tree .layui-nav-child a:hover {
+            color: #fff;
+            background: rgba(102, 126, 234, 0.4) !important;
         }
         .page-header {
             background: #fff;
-            padding: 15px 20px;
-            border-bottom: 1px solid #f0f0f0;
+            padding: 20px 25px;
+            border-bottom: 1px solid #e8e8e8;
+            border-radius: 0 0 10px 10px;
+            margin: 0 15px;
         }
         .page-header h2 {
-            font-size: 18px;
+            font-size: 20px;
             color: #333;
             margin: 0;
-            font-weight: 500;
+            font-weight: 700;
         }
         .page-header .breadcrumb {
-            margin-top: 5px;
-            font-size: 12px;
+            margin-top: 8px;
+            font-size: 13px;
             color: #999;
         }
         .page-content {
-            padding: 15px;
-            height: calc(100% - 65px);
+            padding: 20px;
+            height: calc(100% - 80px);
             overflow: auto;
         }
         .welcome-page {
@@ -128,18 +152,62 @@
             color: #999;
         }
         .welcome-page .welcome-icon {
-            font-size: 80px;
-            color: #1e9fff;
-            margin-bottom: 20px;
+            font-size: 100px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
         }
         .welcome-page h3 {
-            font-size: 24px;
+            font-size: 26px;
             color: #333;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            font-weight: 700;
         }
         .welcome-page p {
-            font-size: 14px;
-            color: #666;
+            font-size: 15px;
+            color: #777;
+        }
+        .stats-row {
+            margin-top: 50px;
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .stat-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px 35px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            text-align: center;
+            min-width: 180px;
+            transition: all 0.3s;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(102,126,234,0.2);
+        }
+        .stat-card .stat-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+        .stat-card .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #333;
+        }
+        .stat-card .stat-label {
+            font-size: 13px;
+            color: #999;
+            margin-top: 8px;
+            font-weight: 500;
         }
     </style>
 </head>
